@@ -60,7 +60,9 @@ export async function POST(request: Request) {
       output: Output.object({ schema: ArtworkInsights }),
       instructions:
         "You are a curator for Canvas, an online art gallery. Write warm, specific, " +
-        "honest copy based only on what you can see. Never invent the artist's biography. Add a story for that painting as well.",
+        "honest copy based only on what you can see. Never invent facts: no artist biography, " +
+        "history, materials or awards you can't see. End the description with one evocative " +
+        "sentence about the mood or scene the work suggests — clearly an interpretation, not a fact.",
       messages: [
         {
           role: "user",

@@ -55,9 +55,13 @@ export default function ArtAdvisor() {
     return (
       <button
         onClick={() => setOpen(true)}
-        className="fixed bottom-6 right-6 z-50 px-5 py-3 bg-gallery-text text-white text-xs uppercase tracking-widest rounded-full shadow-lg hover:bg-gallery-accent-hover transition-colors"
+        aria-label="Open Art Advisor"
+        // Phones: a compact round icon in the corner, so it doesn't cover page
+        // content (it used to sit on top of the homepage hero text).
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-12 h-12 sm:w-auto sm:h-auto sm:px-5 sm:py-3 flex items-center justify-center bg-gallery-text text-white text-xs uppercase tracking-widest rounded-full shadow-lg hover:bg-gallery-accent-hover transition-colors"
       >
-        ✨ Art Advisor
+        <span aria-hidden="true">✨</span>
+        <span className="hidden sm:inline ml-2">Art Advisor</span>
       </button>
     );
   }

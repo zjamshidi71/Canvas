@@ -224,7 +224,7 @@ export default function ArtworkForm({
         </div>
         <div>
           <label htmlFor="artwork-price" className={labelClass}>
-            Price (USD) *
+            Price (CAD) *
           </label>
           <input
             id="artwork-price"
