@@ -48,6 +48,7 @@ export default function ArtworkForm({
   const [collections, setCollections] = useState(
     initialData?.collections?.join(", ") ?? ""
   );
+  const [altText, setAltText] = useState(initialData?.altText ?? "");
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -96,6 +97,7 @@ export default function ArtworkForm({
       if (!res.ok) throw new Error(data.error);
 
       setDescription(data.description);
+      setAltText(data.altText);
       // Merge AI tags with any collections the artist already typed
       const existing = collections.split(",").map((c) => c.trim()).filter(Boolean);
       setCollections([...new Set([...existing, ...data.tags])].join(", "));
@@ -134,6 +136,7 @@ export default function ArtworkForm({
           .split(",")
           .map((c) => c.trim())
           .filter(Boolean),
+        altText: altText.trim(),
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
@@ -298,6 +301,22 @@ export default function ArtworkForm({
           placeholder="Tell the story behind this artwork…"
           className={`${inputClass} resize-y`}
         />
+      </div>
+
+      {/* Alt text — read aloud by screen readers for people who can't see the image */}
+      <div>
+        <label htmlFor="artwork-alt" className={labelClass}>
+          Image description for screen readers
+        </label>
+        <input
+          id="artwork-alt"
+          type="text"
+          value={altText}
+          onChange={(e) => setAltText(e.target.value)}
+          placeholder="e.g. Deep blue abstract painting with layered brushstrokes"
+          className={inputClass}
+        />
+        <p className="mt-1 text-xs text-gallery-muted">Filled in automatically by ✨ AI — edit it if it&apos;s not accurate.</p>
       </div>
 
       {/* Submit */}

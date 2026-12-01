@@ -64,7 +64,7 @@ export default function HomePage() {
       <section className="relative h-[85vh] min-h-[600px] overflow-hidden bg-gallery-subtle">
         <Image
           src={featured.imageUrl}
-          alt={featured.title}
+          alt={featured.altText || featured.title}
           fill
           className="object-cover"
           priority

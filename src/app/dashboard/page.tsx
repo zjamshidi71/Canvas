@@ -181,7 +181,7 @@ export default function DashboardPage() {
                 >
                   <Image
                     src={artwork.imageUrl}
-                    alt={artwork.title}
+                    alt={artwork.altText || artwork.title}
                     fill
                     className="object-cover"
                     sizes="80px"

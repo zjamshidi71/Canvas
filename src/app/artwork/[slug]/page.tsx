@@ -115,7 +115,7 @@ export default function ArtworkDetailPage({
           <div className="relative aspect-[4/5] lg:aspect-auto lg:min-h-[600px] overflow-hidden bg-gallery-subtle rounded-sm mb-8 lg:mb-0">
             <Image
               src={artwork.imageUrl}
-              alt={artwork.title}
+              alt={artwork.altText || artwork.title}
               fill
               className="object-cover"
               priority

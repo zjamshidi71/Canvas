@@ -23,6 +23,7 @@ function mapArtwork(row: Record<string, unknown>): Artwork {
     description: row.description as string,
     imageUrl: row.image_url as string,
     collections: row.collections as string[],
+    altText: (row.alt_text as string | undefined) ?? "",
   };
 }
 
@@ -116,6 +117,7 @@ export async function createArtwork(
       description: input.description,
       image_url: input.imageUrl,
       collections: input.collections,
+      alt_text: input.altText ?? "",
     })
     .select()
     .single();
@@ -148,6 +150,7 @@ export async function updateArtwork(
   if (input.description !== undefined) row.description = input.description;
   if (input.imageUrl !== undefined) row.image_url = input.imageUrl;
   if (input.collections !== undefined) row.collections = input.collections;
+  if (input.altText !== undefined) row.alt_text = input.altText;
 
   const { data, error } = await supabase
     .from("artworks")

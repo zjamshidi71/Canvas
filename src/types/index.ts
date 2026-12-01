@@ -19,6 +19,7 @@ export interface Artwork {
   description: string;
   imageUrl: string;
   collections: string[];
+  altText?: string; // screen-reader description of the image (AI-generated, editable)
 }
 
 export interface CartItem {
